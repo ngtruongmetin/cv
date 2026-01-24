@@ -47,7 +47,7 @@ export const RESUME_DATA: ResumeData = {
     {
       school: "Nguyen Trai - Binh Duong High School",
       degree:
-        "Developing website solutions to support digital transformation in education.",
+        "Third prize - Ho Chi Minh City Science and Engineering Fair.",
       start: "2024",
       end: "2027",
     },
@@ -140,13 +140,23 @@ export const RESUME_DATA: ResumeData = {
       },
     },
     {
+      title: "Discord Bot",
+      techStack: ["NodeJS", "Javascript"],
+      description:
+        "This is a bot play Wordle on Discord ",
+      link: {
+        label: "discord-bot",
+        href: "https://github.com/ngtruongmetin/discord-wordle-bot",
+      },
+    },    
+    {
       title: "HCM - Ebook",
       techStack: ["Node.js", "EJS", "MySQL"],
       description:
         "This is website for learning Local Education subject in Ho Chi Minh city.",
       link: {
         label: "hcm-ebook",
-        href: "https://diaphuongso.edu.vn",
+        href: "https://github.com/ngtruongmetin/hcm-ebook",
       },
     },
   ],
