@@ -221,15 +221,6 @@ export const RESUME_DATA_EN: ResumeData = {
         href: "https://github.com/ngtruongmetin/lejai",
       },
     },
-    {
-      title: "Discord Wordle Bot",
-      techStack: ["Node.js", "JavaScript"],
-      description: "A Discord bot that plays Wordle.",
-      link: {
-        label: "GitHub",
-        href: "https://github.com/ngtruongmetin/discord-wordle-bot",
-      },
-    },
   ],
 } as const;
 
@@ -440,15 +431,6 @@ export const RESUME_DATA_VI: ResumeData = {
       link: {
         label: "GitHub",
         href: "https://github.com/ngtruongmetin/lejai",
-      },
-    },
-    {
-      title: "Bot Wordle trên Discord",
-      techStack: ["Node.js", "JavaScript"],
-      description: "Bot Discord có thể tự chơi trò Wordle.",
-      link: {
-        label: "GitHub",
-        href: "https://github.com/ngtruongmetin/discord-wordle-bot",
       },
     },
   ],
