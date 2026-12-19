@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Badge } from "../../components/ui/badge";
 import {
   Card,
@@ -7,50 +8,50 @@ import {
   CardHeader,
   CardTitle,
 } from "../../components/ui/card";
-import { Section } from "../../components/ui/section";
+import { Section, SectionHeading } from "../../components/ui/section";
 import type { RESUME_DATA } from "../../data/resume-data";
 
 type ProjectTags = readonly string[];
 
 interface ProjectLinkProps {
   title: string;
-  link?: string;
 }
 
 /**
- * Renders project title with optional link and status indicator
+ * Renders the project title
  */
-function ProjectLink({
-  title,
-  link,
-}: ProjectLinkProps) {
-  if (!link) {
-    return <span>{title}</span>;
-  }
+function ProjectLink({ title }: ProjectLinkProps) {
+  return <span>{title}</span>;
+}
+
+interface ProjectResourceLinksProps {
+  repository?: { label: string; href: string };
+  demo?: { label: string; href: string };
+}
+
+function ProjectResourceLinks({ repository, demo }: ProjectResourceLinksProps) {
+  const links = [repository, demo].filter(
+    (link): link is { label: string; href: string } => Boolean(link),
+  );
+
+  if (links.length === 0) return null;
 
   return (
-    <>
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 hover:underline"
-        aria-label={`${title} project (opens in new tab)`}
-      >
-        {title}
-        <span
-          className="size-1 rounded-full bg-green-500"
-          title="Active project indicator"
-          aria-hidden="true"
-        />
-      </a>
-      <div
-        className="hidden font-mono text-xs underline print:visible"
-        aria-hidden="true"
-      >
-        {link.replace("https://", "").replace("www.", "").replace("/", "")}
-      </div>
-    </>
+    <ul className="mt-3 flex list-none flex-wrap gap-2 p-0 text-xs print:hidden">
+      {links.map(({ label, href }) => (
+        <li key={href}>
+          <a
+            className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {label}
+            <ArrowUpRight className="size-3" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -89,7 +90,8 @@ interface ProjectCardProps {
   title: string;
   description: string;
   tags: ProjectTags;
-  link?: string;
+  link?: { label: string; href: string };
+  demoLink?: { label: string; href: string };
 }
 
 /**
@@ -100,13 +102,14 @@ function ProjectCard({
   description,
   tags,
   link,
+  demoLink,
 }: ProjectCardProps) {
   return (
     <Card className="flex h-full flex-col overflow-hidden border p-3">
       <CardHeader>
         <div className="space-y-1">
           <CardTitle className="text-base">
-            <ProjectLink title={title} link={link} />
+            <ProjectLink title={title} />
           </CardTitle>
           <CardDescription
             className="text-pretty font-mono text-xs print:text-[10px]"
@@ -116,8 +119,9 @@ function ProjectCard({
           </CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="mt-auto flex">
+      <CardContent className="mt-auto flex flex-col">
         <ProjectTags tags={tags} />
+        <ProjectResourceLinks repository={link} demo={demoLink} />
       </CardContent>
     </Card>
   );
@@ -125,6 +129,7 @@ function ProjectCard({
 
 interface ProjectsProps {
   projects: (typeof RESUME_DATA)["projects"];
+  title: string;
 }
 
 /**
@@ -132,14 +137,13 @@ interface ProjectsProps {
  */
 export function Projects({
   projects,
+  title,
 }: ProjectsProps) {
   return (
     <Section className="scroll-mb-16 print:space-y-4">
-      <h2 className="text-xl font-bold" id="side-projects">
-        Side projects
-      </h2>
+      <SectionHeading id="side-projects">{title}</SectionHeading>
       <div
-        className="-mx-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2"
+        className="-mx-3 grid grid-cols-1 gap-3 md:grid-cols-2 print:grid-cols-2 print:gap-2"
         role="feed"
         aria-labelledby="side-projects"
       >
@@ -152,7 +156,8 @@ export function Projects({
               title={project.title}
               description={project.description}
               tags={project.techStack}
-              link={project.link?.href}
+              link={project.link}
+              demoLink={project.demoLink}
             />
           </article>
         ))}

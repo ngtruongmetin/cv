@@ -1,4 +1,11 @@
-import { Field, ObjectType } from "type-graphql";
+import { Field, ObjectType, registerEnumType } from "type-graphql";
+
+export enum ResumeLocale {
+  VI = "vi",
+  EN = "en",
+}
+
+registerEnumType(ResumeLocale, { name: "ResumeLocale" });
 
 @ObjectType()
 export class Social {
@@ -82,6 +89,9 @@ export class Project {
 
   @Field(() => Link, { nullable: true })
   link?: Link;
+
+  @Field(() => Link, { nullable: true })
+  demoLink?: Link;
 }
 
 @ObjectType()

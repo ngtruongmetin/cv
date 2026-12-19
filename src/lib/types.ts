@@ -22,6 +22,26 @@ export interface ResumeData {
       icon: IconType;
     }>;
   };
+  labels: {
+    resume: string;
+    about: string;
+    experience: string;
+    education: string;
+    skills: string;
+    projects: string;
+    commandHint: string;
+    commandHintEnd: string;
+    commandInput: string;
+    noResults: string;
+    actions: string;
+    print: string;
+    links: string;
+    language: string;
+    location: string;
+    githubActivity: string;
+    githubChartAlt: string;
+    githubProfileFallback: string;
+  };
   education: Array<{
     school: string;
     degree: string;
@@ -43,6 +63,10 @@ export interface ResumeData {
     techStack: string[];
     description: string;
     link?: {
+      label: string;
+      href: string;
+    };
+    demoLink?: {
       label: string;
       href: string;
     };
@@ -88,6 +112,7 @@ export interface GraphQLProject {
   techStack: string[];
   description: string;
   link?: GraphQLLink;
+  demoLink?: GraphQLLink;
 }
 
 export interface GraphQLMe {
@@ -151,6 +176,7 @@ export function resumeDataToGraphQL(data: ResumeData): GraphQLMe {
       techStack: project.techStack,
       description: project.description,
       link: project.link,
+      demoLink: project.demoLink,
     })),
   };
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import { Badge } from "@/components/ui/badge";
-import { Section } from "@/components/ui/section";
+import { Section, SectionHeading } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
 type Skills = readonly string[];
@@ -32,6 +32,7 @@ function SkillsList({ skills, className }: SkillsListProps) {
 
 interface SkillsProps {
   skills: Skills;
+  title: string;
   className?: string;
 }
 
@@ -39,12 +40,10 @@ interface SkillsProps {
  * Skills section component
  * Displays a list of professional skills as badges
  */
-export function Skills({ skills, className }: SkillsProps) {
+export function Skills({ skills, title, className }: SkillsProps) {
   return (
-    <Section className={className}>
-      <h2 className="text-xl font-bold" id="skills-section">
-        Skills
-      </h2>
+    <Section className={cn("print:break-inside-avoid", className)}>
+      <SectionHeading id="skills-section">{title}</SectionHeading>
       <SkillsList skills={skills} aria-labelledby="skills-section" />
     </Section>
   );

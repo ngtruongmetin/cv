@@ -1,79 +1,67 @@
-import { RESUME_DATA } from "@/data/resume-data";
+import { RESUME_DATA_EN } from "@/data/resume-data";
+import type { ResumeData } from "@/lib/types";
 
-export function generatePersonStructuredData() {
+export function generatePersonStructuredData(data: ResumeData = RESUME_DATA_EN) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: RESUME_DATA.name,
-    alternateName: RESUME_DATA.initials,
-    description: RESUME_DATA.about,
-    url: RESUME_DATA.personalWebsiteUrl,
-    image: RESUME_DATA.avatarUrl,
-    sameAs: RESUME_DATA.contact.social.map((s) => s.url),
+    name: data.name,
+    alternateName: data.initials,
+    description: data.about,
+    url: data.personalWebsiteUrl,
+    image: data.avatarUrl,
+    sameAs: data.contact.social.map((social) => social.url),
     address: {
       "@type": "PostalAddress",
-      addressLocality: RESUME_DATA.location,
+      addressLocality: data.location,
       addressCountry: "Vietnam",
     },
     contactPoint: {
       "@type": "ContactPoint",
-      email: RESUME_DATA.contact.email,
-      telephone: RESUME_DATA.contact.tel,
+      email: data.contact.email,
+      telephone: data.contact.tel,
       contactType: "Personal",
     },
-    jobTitle: "Full Stack Engineer",
-    worksFor:
-      RESUME_DATA.work.length > 0
-        ? {
-            "@type": "Organization",
-            name: RESUME_DATA.work[0].company,
-            url: RESUME_DATA.work[0].link,
-          }
-        : undefined,
-    alumniOf: RESUME_DATA.education.map((edu) => ({
+    jobTitle: data.about,
+    alumniOf: data.education.map((education) => ({
       "@type": "EducationalOrganization",
-      name: edu.school,
+      name: education.school,
     })),
-    knowsAbout: RESUME_DATA.skills,
+    knowsAbout: data.skills,
   };
 }
 
-export function generateWebPageStructuredData() {
-  const url = "https://ngtruong.bcic.edu.vn";
+export function generateWebPageStructuredData(data: ResumeData = RESUME_DATA_EN) {
+  const url = data.personalWebsiteUrl;
 
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: `${RESUME_DATA.name} - Resume`,
-    description: RESUME_DATA.about,
+    name: `${data.name} - ${data.labels.about}`,
+    description: data.about,
     url,
     inLanguage: "en-US",
     isPartOf: {
       "@type": "WebSite",
-      name: `${RESUME_DATA.name}'s Resume`,
+      name: `${data.name}'s CV`,
       url,
     },
-    about: {
-      "@type": "Person",
-      name: RESUME_DATA.name,
-      url,
-    },
-    mainEntity: generatePersonStructuredData(),
+    about: { "@type": "Person", name: data.name, url },
+    mainEntity: generatePersonStructuredData(data),
   };
 }
 
-
-export function generateResumeStructuredData() {
-  const url = "https://ngtruong.bcic.edu.vn";
+export function generateResumeStructuredData(data: ResumeData = RESUME_DATA_EN) {
+  const url = data.personalWebsiteUrl;
 
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    name: `${RESUME_DATA.name} - Professional Resume`,
-    description: `${RESUME_DATA.name}'s professional CV and portfolio.`,
+    name: `${data.name} - ${data.labels.about}`,
+    description: data.about,
     url,
+    inLanguage: "en-US",
     dateModified: new Date().toISOString(),
-    mainEntity: generatePersonStructuredData(),
+    mainEntity: generatePersonStructuredData(data),
   };
 }
-

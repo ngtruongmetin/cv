@@ -5,8 +5,7 @@ import { Avatar } from "@/components/avatar";
 import { Button } from "@/components/ui/button";
 import ICON_COMPONENTS from "@/components/icons"; // import the mapping
 import { XIcon } from "@/components/icons/x-icon";
-import { RESUME_DATA } from "@/data/resume-data";
-import type { IconType } from "@/lib/types";
+import type { IconType, ResumeData } from "@/lib/types";
 
 const ICON_MAP_SAFE: Record<
   IconType,
@@ -23,11 +22,12 @@ const ICON_MAP_SAFE: Record<
 
 
 interface LocationLinkProps {
-  location: typeof RESUME_DATA.location;
-  locationLink: typeof RESUME_DATA.locationLink;
+  location: ResumeData["location"];
+  locationLink: ResumeData["locationLink"];
+  label: string;
 }
 
-function LocationLink({ location, locationLink }: LocationLinkProps) {
+function LocationLink({ location, locationLink, label }: LocationLinkProps) {
   return (
     <p className="max-w-md items-center text-pretty font-mono text-xs text-foreground">
       <a
@@ -35,7 +35,7 @@ function LocationLink({ location, locationLink }: LocationLinkProps) {
         href={locationLink}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Location: ${location}`}
+        aria-label={`${label}: ${location}`}
       >
         <GlobeIcon className="size-3" aria-hidden="true" />
         {location}
@@ -74,7 +74,7 @@ function SocialButton({ href, iconType, label }: SocialButtonProps) {
 }
 
 interface ContactButtonsProps {
-  contact: typeof RESUME_DATA.contact;
+  contact: ResumeData["contact"];
   personalWebsiteUrl?: string;
 }
 
@@ -109,7 +109,7 @@ function ContactButtons({ contact, personalWebsiteUrl }: ContactButtonsProps) {
 }
 
 interface PrintContactProps {
-  contact: typeof RESUME_DATA.contact;
+  contact: ResumeData["contact"];
   personalWebsiteUrl?: string;
 }
 
@@ -141,25 +141,30 @@ function PrintContact({ contact, personalWebsiteUrl }: PrintContactProps) {
   );
 }
 
-export function Header() {
+interface HeaderProps {
+  data: ResumeData;
+}
+
+export function Header({ data }: HeaderProps) {
   return (
     <header className="flex items-center justify-between">
       <div className="flex-1 space-y-1.5">
         <h1 className="text-2xl font-bold" id="resume-name">
-          {RESUME_DATA.name}
+          {data.name}
         </h1>
         <p className="max-w-md text-pretty font-mono text-sm text-foreground/80 print:text-[12px]">
-          {RESUME_DATA.about}
+          {data.about}
         </p>
 
-        <LocationLink location={RESUME_DATA.location} locationLink={RESUME_DATA.locationLink} />
+        <LocationLink location={data.location} locationLink={data.locationLink} label={data.labels.location} />
 
-        <ContactButtons contact={RESUME_DATA.contact} personalWebsiteUrl={RESUME_DATA.personalWebsiteUrl} />
+        <ContactButtons contact={data.contact} personalWebsiteUrl={data.personalWebsiteUrl} />
 
-        <PrintContact contact={RESUME_DATA.contact} personalWebsiteUrl={RESUME_DATA.personalWebsiteUrl} />
+        <PrintContact contact={data.contact} personalWebsiteUrl={data.personalWebsiteUrl} />
+
       </div>
 
-      <Avatar className="size-28" src={RESUME_DATA.avatarUrl} alt={`${RESUME_DATA.name}'s profile picture`} fallback={RESUME_DATA.initials} />
+      <Avatar className="size-28" src={data.avatarUrl} alt={`${data.name}'s profile picture`} fallback={data.initials} />
     </header>
   );
 }

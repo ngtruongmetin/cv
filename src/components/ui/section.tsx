@@ -11,3 +11,21 @@ export function Section({ className, ...props }: BadgeProps) {
     />
   );
 }
+
+interface SectionHeadingProps {
+  id: string;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function SectionHeading({ id, children, className }: SectionHeadingProps) {
+  return (
+    <h2 className={cn("text-xl font-bold", className)} id={id}>
+      {children}
+      <span
+        className="ml-2 inline-block size-1.5 translate-y-[-1px] rounded-full bg-black align-middle"
+        aria-hidden="true"
+      />
+    </h2>
+  );
+}

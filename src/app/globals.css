@@ -78,3 +78,8 @@
 .print-force-new-page {
   page-break-before: always;
 }
+
+.github-activity-panel {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}

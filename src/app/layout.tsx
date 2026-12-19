@@ -5,7 +5,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import type React from "react";
 import { ErrorBoundary } from "@/components/error-boundary";
-import { RESUME_DATA } from "@/data/resume-data";
+import { RESUME_DATA_EN } from "@/data/resume-data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,25 +13,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ngtruong.bcic.edu.vn"),
+  metadataBase: new URL(RESUME_DATA_EN.personalWebsiteUrl),
   title: {
-    default: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
-    template: `%s | ${RESUME_DATA.name}`,
+    default: `${RESUME_DATA_EN.name} - ${RESUME_DATA_EN.about}`,
+    template: `%s | ${RESUME_DATA_EN.name}`,
   },
-  description: RESUME_DATA.about,
+  description: RESUME_DATA_EN.about,
   keywords: [
     "resume",
     "cv",
     "portfolio",
-    RESUME_DATA.name,
+    RESUME_DATA_EN.name,
     "full stack website developer",
     "react",
     "next.js",
     "typescript",
   ],
-  authors: [{ name: RESUME_DATA.name }],
-  creator: RESUME_DATA.name,
-  publisher: RESUME_DATA.name,
+  authors: [{ name: RESUME_DATA_EN.name }],
+  creator: RESUME_DATA_EN.name,
+  publisher: RESUME_DATA_EN.name,
   formatDetection: {
     email: false,
     address: false,
@@ -40,10 +40,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: RESUME_DATA.personalWebsiteUrl,
-    siteName: `${RESUME_DATA.name}'s CV`,
-    title: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
-    description: RESUME_DATA.about,
+    url: RESUME_DATA_EN.personalWebsiteUrl,
+    siteName: `${RESUME_DATA_EN.name}'s CV`,
+    title: `${RESUME_DATA_EN.name} - ${RESUME_DATA_EN.about}`,
+    description: RESUME_DATA_EN.about,
   },
   robots: {
     index: true,
@@ -58,12 +58,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${RESUME_DATA.name} - ${RESUME_DATA.about}`,
-    description: RESUME_DATA.about,
+    title: `${RESUME_DATA_EN.name} - ${RESUME_DATA_EN.about}`,
+    description: RESUME_DATA_EN.about,
     creator: "@BartoszJarocki",
   },
   alternates: {
-    canonical: RESUME_DATA.personalWebsiteUrl,
+    canonical: RESUME_DATA_EN.personalWebsiteUrl,
   },
 };
 

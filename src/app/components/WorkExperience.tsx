@@ -1,7 +1,7 @@
 import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Section } from "@/components/ui/section";
+import { Section, SectionHeading } from "@/components/ui/section";
 import type { RESUME_DATA } from "@/data/resume-data";
 import { cn } from "@/lib/utils";
 
@@ -76,6 +76,8 @@ function CompanyLink({
   company,
   link,
 }: CompanyLinkProps) {
+  if (!link) return <span>{company}</span>;
+
   return (
     <a
       className="hover:underline"
@@ -95,7 +97,8 @@ interface WorkExperienceItemProps {
 
 /**
  * Individual work experience card component
- * Handles responsive layout for badges (mobile/desktop)
+ * Keeps the company name and date in separate columns and puts badges on
+ * their own web-only row.
  */
 function WorkExperienceItem({
   work,
@@ -105,16 +108,19 @@ function WorkExperienceItem({
   return (
     <Card className="py-1 print:py-0">
       <CardHeader className="print:space-y-1">
-        <div className="flex items-center justify-between gap-x-2 text-base">
-          <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none print:text-sm">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 text-base">
+          <h3 className="min-w-0 font-semibold leading-tight print:text-sm">
             <CompanyLink company={company} link={link} />
-            <BadgeList
-              className="hidden gap-x-1 sm:inline-flex"
-              badges={badges}
-            />
           </h3>
-          <WorkPeriod start={start} end={end} />
+          <div className="shrink-0 whitespace-nowrap">
+            <WorkPeriod start={start} end={end} />
+          </div>
         </div>
+
+        <BadgeList
+          className="flex-wrap gap-1 print:hidden"
+          badges={badges}
+        />
 
         <h4 className="font-mono text-sm font-semibold leading-none print:text-[12px]">
           {title}
@@ -125,12 +131,6 @@ function WorkExperienceItem({
         <div className="mt-2 text-xs text-foreground/80 print:mt-1 print:text-[10px] text-pretty">
           {description}
         </div>
-        <div className="mt-2">
-          <BadgeList
-            className="-mx-2 flex-wrap gap-1 sm:hidden"
-            badges={badges}
-          />
-        </div>
       </CardContent>
     </Card>
   );
@@ -138,6 +138,7 @@ function WorkExperienceItem({
 
 interface WorkExperienceProps {
   work: (typeof RESUME_DATA)["work"];
+  title: string;
 }
 
 /**
@@ -146,12 +147,11 @@ interface WorkExperienceProps {
  */
 export function WorkExperience({
   work,
+  title,
 }: WorkExperienceProps) {
   return (
     <Section>
-      <h2 className="text-xl font-bold" id="work-experience">
-        Work Experience
-      </h2>
+      <SectionHeading id="work-experience">{title}</SectionHeading>
       <div
         className="space-y-4 print:space-y-0"
         role="feed"
